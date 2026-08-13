@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft Burger — Visual Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            /* Высота страницы регулирует плавность прокрутки видео */
+            height: 500vh;
+            overflow-x: hidden;
+        }
+
+        /* Зафиксированное видео на заднем плане */
+        .video-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 55vw; /* Занимает 55% ширины экрана справа */
+            height: 100vh;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .video-container video {
+            height: 90vh;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 30px rgba(255, 120, 0, 0.15));
+        }
+
+        /* Левая колонка с информационными карточками */
+        .content-layer {
+            position: relative;
+            z-index: 2;
+            width: 45vw;
+            padding-left: 8%;
+        }
+
+        .section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .glass-card {
+            background: rgba(18, 18, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 480px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .tag {
+            display: inline-block;
+            color: #ff7b00;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #a0a0ab;
+        }
+
+        /* Адаптив для смартфонов */
+        @media (max-width: 900px) {
+            .video-container {
+                width: 100vw;
+                opacity: 0.85;
+            }
+            .content-layer {
+                width: 100vw;
+                padding: 0 20px;
+            }
+            .glass-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <video id="burgerVideo" src="на фон лендинга фудпорн.mp4" muted playsinline preload="auto"></video>
+    </div>
+
+    <div class="content-layer">
+        
+        <section class="section">
+            <div class="glass-card">
+                <span class="tag">Craft Food Design</span>
+                <h1>СОЧНЫЙ. НАСТОЯЩИЙ. ТВОЙ.</h1>
+                <p>Интерактивный визуальный концепт сборки стритфуда. Прокрути вниз, чтобы увидеть физику каждого слоя в слоу-мо.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="glass-card">
+                <span class="tag">100% Мраморная говядина</span>
+                <h1>ДВОЙНАЯ СОЧНАЯ КОТЛЕТА</h1>
+                <p>Обжаривается на открытом огне при высокой температуре с легким дымком и фирменным пряным маринадом.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="glass-card">
+                <span class="tag">Сыр & Соус</span>
+                <h1>ТЯНУЩИЙСЯ ЧЕДДЕР</h1>
+                <p>Двойная порция выдержанного сыра и каскад авторских соусов BBQ & Creamy Mustard в динамическом сплеске.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="glass-card">
+                <span class="tag">Финал сборки</span>
+                <h1>БРИОШЬ С КУНЖУТОМ</h1>
+                <p>Воздушная, слегка поджаренная булочка завершает идеальную гармонию геометрии и вкуса идеального бургера.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const video = document.getElementById('burgerVideo');
+
+        video.addEventListener('loadedmetadata', function() {
+            renderScroll();
+        });
+
+        function renderScroll() {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const currentScroll = window.scrollY;
+            const scrollFraction = Math.max(0, Math.min(1, currentScroll / maxScroll));
+
+            if (video.duration) {
+                video.currentTime = video.duration * scrollFraction;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(renderScroll);
+        });
+    </script>
+</body>
+</html>
